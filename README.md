@@ -13,7 +13,7 @@ Nexa helps university student groups coordinate group assignments. A member uplo
 | Client | React 19, TypeScript, Vite, React Router, TanStack Query |
 | Server | Hono on Vercel Node.js functions (`api/index.ts`, `api/ai.ts`), region Dublin (`dub1`) |
 | Data | Supabase (project `nexa`, `eu-west-1`): Postgres with RLS, Auth, Realtime, Storage, pg_cron |
-| AI | Claude API: `claude-haiku-4-5` reads briefs, `claude-sonnet-5` drafts statements |
+| AI | Claude API: `claude-haiku-5-5` reads briefs, `claude-sonnet-5-5` drafts statements |
 | Email | Resend |
 | Tests | Vitest, pgTAP, Playwright with axe-core |
 
