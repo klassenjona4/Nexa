@@ -28,7 +28,7 @@ Infrastructure already in place:
 | Server | One Vercel Node function using Hono (`api/[[...route]].ts`) plus a separate function for AI routes | The Hobby plan allows 12 functions per deployment, so a single router keeps us well under that. AI routes get their own function with a 60 s timeout. |
 | Validation | zod on every route, shared schemas in `shared/schemas` | The same schemas type the client. |
 | Database | Supabase Postgres 17, RLS on every table, pgTAP tests | |
-| AI | `@anthropic-ai/sdk`, server side only. `claude-haiku-4-5` for briefs, `claude-sonnet-5` for statements | Output is structured JSON and is validated with zod before it is returned. |
+| AI | `@anthropic-ai/sdk`, server side only. `claude-haiku-5-5` for briefs, `claude-sonnet-5-5` for statements | Output is structured JSON and is validated with zod before it is returned. |
 | Email | Resend (EU sending region), React Email templates | |
 | PDF export | `pdf-lib` in the browser with the same fonts embedded | No server cost. The file name follows the design: `Contribution statement, <group>.pdf`. |
 | QR code | `qrcode` package, SVG output | Replaces the fake QR code in the prototype. |

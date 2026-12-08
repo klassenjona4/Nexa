@@ -7,8 +7,8 @@ import { flags, requireEnv } from '../env.js';
 import { HttpError } from '../http.js';
 import { log } from '../logger.js';
 
-export const BRIEF_MODEL = 'claude-haiku-4-5';
-export const STATEMENT_MODEL = 'claude-sonnet-5';
+export const BRIEF_MODEL = 'claude-haiku-5-5';
+export const STATEMENT_MODEL = 'claude-sonnet-5-5';
 
 let client: Anthropic | null = null;
 export function anthropic(): Anthropic {
