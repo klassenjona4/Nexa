@@ -7,8 +7,29 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
+      # Minor and patch updates of development tools arrive together. Major versions arrive as
+      # separate pull requests, so one incompatible major cannot block the whole group.
       development:
         dependency-type: development
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # TypeScript 7 is not supported by typescript-eslint yet (it requires typescript < 6.1).
+      # Remove this once typescript-eslint supports TypeScript 7.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+      # The types follow the Node.js version the app runs on (22.x, see package.json engines).
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+      # From 6.2.0 the React plugin pulls in Babel 8, which conflicts with the Babel 7 that
+      # eslint-plugin-react-hooks and the PWA plugin (workbox-build) still need. Remove once
+      # those move to Babel 8.
+      - dependency-name: '@vitejs/plugin-react'
+        versions:
+          - '>= 6.2.0'
   - package-ecosystem: github-actions
     directory: /
     schedule:
